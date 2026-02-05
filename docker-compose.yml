@@ -7,10 +7,9 @@ services:
       - "53:53/udp"
     environment:
       TZ: 'Europe/Stockholm'  
-      WEBPASSWORD: 'torkeliknipa195'  
-      DNSMASQ_LISTENING: 'all'
-      DNS1: '1.1.1.1'
-      DNS2: '1.0.0.1'
+      FTLCONF_webserver_api_password: 'torkeliknipa195'  
+      FTLCONF_dns_listeningMode: 'all'
+      FTLCONF_dns_upstreams: '1.1.1.1;1.0.0.1'
       CONDITIONAL_FORWARDING: 'false'
       # Set to true if using conditional forwarding, then set:
       # CONDITIONAL_FORWARDING_IP: '192.168.1.1'
