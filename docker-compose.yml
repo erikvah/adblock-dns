@@ -1,0 +1,32 @@
+services:
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+    environment:
+      TZ: 'Europe/Stockholm'  
+      WEBPASSWORD: 'torkeliknipa195'  
+      DNSMASQ_LISTENING: 'all'
+      DNS1: '1.1.1.1'
+      DNS2: '1.0.0.1'
+      CONDITIONAL_FORWARDING: 'false'
+      # Set to true if using conditional forwarding, then set:
+      # CONDITIONAL_FORWARDING_IP: '192.168.1.1'
+      # CONDITIONAL_FORWARDING_DOMAIN: 'example.local'
+      # CONDITIONAL_FORWARDING_REVERSE: '1.168.192.in-addr.arpa'
+    volumes:
+      - './etc-pihole:/etc/pihole'
+      - './etc-dnsmasq.d:/etc/dnsmasq.d'
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'dig', '@127.0.0.1', 'google.com']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - home_net
+
+networks:
+  home_net:
